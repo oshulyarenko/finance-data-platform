@@ -1,0 +1,48 @@
+services:
+  localstack:
+    image: localstack/localstack:latest
+    container_name: finance_data_platform_localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3,iam,sts
+      - DEBUG=0
+      - PERSISTENCE=1
+      # Required since LocalStack now requires an account token even on the free Hobby tier.
+      # Sign up at https://app.localstack.cloud and export this in your shell (or .env) before `make up`.
+      - LOCALSTACK_AUTH_TOKEN=${LOCALSTACK_AUTH_TOKEN:-}
+    volumes:
+      - localstack_data:/var/lib/localstack
+      - /var/run/docker.sock:/var/run/docker.sock
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Bundles Terraform, Python, dbt, and tfsec -- the only thing the host
+  # needs is Docker itself. Talks to `localstack` over the Docker network
+  # (not `localhost`, which only resolves on the host).
+  runner:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: finance_data_platform_runner
+    depends_on:
+      localstack:
+        condition: service_healthy
+    environment:
+      - AWS_ENDPOINT_URL=http://localstack:4566
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_DEFAULT_REGION=us-east-1
+      - TF_VAR_localstack_endpoint=http://localstack:4566
+      - DUCKDB_S3_ENDPOINT=localstack:4566
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    command: ["bash", "docker/run_all.sh"]
+    ports:
+      - "8080:8080"
+volumes:
+  localstack_data:

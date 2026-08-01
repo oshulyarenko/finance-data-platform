@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: finance_landing
+    description: >
+      The finance domain's raw landing bucket, restricted to the
+      `validated/` prefix written by part2_pipeline/quality/quality_gate.py.
+      Rows that failed PK-uniqueness or amount>0 checks are quarantined to a
+      separate prefix in the same bucket and never reach this source.
+    tables:
+      - name: transactions
+        description: "One row per validated finance transaction, one CSV per ingestion date partition."
+        meta:
+          external_location: "s3://finance-data-landing/transactions/validated/dt=*/transactions.csv"

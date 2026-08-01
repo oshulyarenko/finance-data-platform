@@ -1,0 +1,30 @@
+# Copy to profiles.yml in this same directory (gitignored) -- `make dbt-run` /
+# `make dbt-test` already pass --profiles-dir . so no ~/.dbt setup is needed.
+# The runner container copies this automatically on first run (see
+# docker/run_all.sh), so you don't need to do this step by hand when using
+# `make demo`.
+#
+#   cp profiles.yml.example profiles.yml
+#
+# s3_endpoint defaults to localhost:4566 for native/host runs. The `runner`
+# container overrides it via DUCKDB_S3_ENDPOINT=localstack:4566 (the Docker
+# service name, not localhost -- localhost inside a container means the
+# container itself, not the sibling localstack container).
+
+finance_data_platform:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: finance_data_platform.duckdb
+      threads: 4
+      extensions:
+        - httpfs
+        - parquet
+      settings:
+        s3_region: us-east-1
+        s3_url_style: path
+        s3_use_ssl: false
+        s3_endpoint: "{{ env_var('DUCKDB_S3_ENDPOINT', 'localhost:4566') }}"
+        s3_access_key_id: test
+        s3_secret_access_key: test

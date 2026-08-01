@@ -1,0 +1,16 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "FullAccessAllDomainDataLakeBuckets",
+      "Effect": "Allow",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::*-data-landing",
+        "arn:aws:s3:::*-data-landing/*",
+        "arn:aws:s3:::*-data-curated",
+        "arn:aws:s3:::*-data-curated/*"
+      ]
+    }
+  ]
+}

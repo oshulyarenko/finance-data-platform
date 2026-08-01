@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_finance__transactions
+    description: "1:1 staged transactions from the validated landing prefix -- light renaming/casting only."
+    columns:
+      - name: transaction_id
+        tests: [unique, not_null]
+      - name: amount
+        tests: [not_null]
+      - name: category
+        tests: [not_null]
+
+  - name: dm_finance__daily_category_spend
+    description: >
+      Daily spend and transaction count aggregated by category. Materialized
+      as Parquet, partitioned by category, written directly to
+      s3://finance-data-curated/daily_category_spend/ -- this is the table
+      the finance_analyst IAM role is scoped to read.
+    columns:
+      - name: transaction_date
+        tests: [not_null]
+      - name: category
+        tests: [not_null]
+      - name: total_spend
+        tests: [not_null]
+      - name: transaction_count
+        tests: [not_null]

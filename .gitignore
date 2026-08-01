@@ -1,0 +1,27 @@
+# Terraform
+part1_infrastructure/**/.terraform/
+part1_infrastructure/**/terraform.tfstate*
+part1_infrastructure/**/.terraform.lock.hcl
+part1_infrastructure/**/terraform.tfvars
+
+# dbt / duckdb
+part2_pipeline/transform/dbt/target/
+part2_pipeline/transform/dbt/logs/
+part2_pipeline/transform/dbt/dbt_packages/
+part2_pipeline/transform/dbt/profiles.yml
+*.duckdb
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Env / secrets
+.env
+
+# OS
+.DS_Store
+
+# Useful commands
+commands.md
