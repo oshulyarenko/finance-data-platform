@@ -56,3 +56,4 @@ clean: down
 	rm -f  part1_infrastructure/envs/local/terraform.tfstate*
 	rm -rf part2_pipeline/transform/dbt/target part2_pipeline/transform/dbt/logs part2_pipeline/transform/dbt/dbt_packages
 	rm -f  part2_pipeline/transform/dbt/*.duckdb
+	rm -f  *.duckdb

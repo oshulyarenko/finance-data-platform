@@ -16,7 +16,7 @@ finance_data_platform:
   outputs:
     local:
       type: duckdb
-      path: finance_data_platform.duckdb
+      path: "{{ env_var('DUCKDB_PATH', '/workspace/finance_data_platform.duckdb') }}"
       threads: 4
       extensions:
         - httpfs
