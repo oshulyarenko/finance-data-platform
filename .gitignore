@@ -10,6 +10,7 @@ part2_pipeline/transform/dbt/logs/
 part2_pipeline/transform/dbt/dbt_packages/
 part2_pipeline/transform/dbt/profiles.yml
 *.duckdb
+part2_pipeline/transform/dbt/models/marts/dm_finance__monthly_category_spend.sql
 
 # Python
 .venv/

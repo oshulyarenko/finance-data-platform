@@ -38,6 +38,7 @@ services:
       - AWS_DEFAULT_REGION=us-east-1
       - TF_VAR_localstack_endpoint=http://localstack:4566
       - DUCKDB_S3_ENDPOINT=localstack:4566
+      - DUCKDB_PATH=/workspace/finance_data_platform.duckdb
     volumes:
       - .:/workspace
     working_dir: /workspace
